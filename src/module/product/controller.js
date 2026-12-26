@@ -1,7 +1,6 @@
 import {
   createProductInDB,
-  getAllProductsFromDB,
-  getProductsBySellerFromDB,
+  getFilteredProductsFromDB,
   getProductByIdFromDB,
   updateProductForSellerInDB,
   deleteProductForSellerInDB,
@@ -121,10 +120,15 @@ export async function createProduct(req, res) {
 
 export async function getAllProducts(req, res) {
   try {
-    const { sellerId } = req.query;
-    const products = sellerId
-      ? await getProductsBySellerFromDB(sellerId)
-      : await getAllProductsFromDB();
+    // Public browse filters: `?sellerId=`, `?category=` (name or category
+    // id from /api/categories/popular) and `?q=`/`?search=` free text.
+    // Omitting them returns every product, as before.
+    const { sellerId, category, q, search } = req.query;
+    const products = await getFilteredProductsFromDB({
+      sellerId: sellerId || "",
+      category: category || "",
+      q: q || search || "",
+    });
     res.status(200).json(products);
   } catch (error) {
     res.status(500).json({ message: "Failed to fetch products", error: error.message });

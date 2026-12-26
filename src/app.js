@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import { databaseMiddleware } from "./middleware/databaseMiddleware.js";
 import productRoutes from "./module/product/route.js";
+import categoryRoutes from "./module/categories/route.js";
 import paymentRoutes from "./module/payment/route.js";
 import orderRoutes from "./module/orders/route.js";
 
@@ -25,6 +26,7 @@ app.get("/", (req, res) => {
 app.use(databaseMiddleware);
 
 app.use("/api/products", productRoutes);
+app.use("/api/categories", categoryRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/orders", orderRoutes);
 
