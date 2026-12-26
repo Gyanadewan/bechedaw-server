@@ -13,9 +13,9 @@ export function isStripeConfigured() {
 
 export function getStripe() {
   if (!stripeClient) {
-    // The placeholder keeps webhook signature verification (pure
-    // HMAC, no API key needed) working before keys are configured;
-    // real API calls are guarded by `isStripeConfigured()` checks.
+    // The placeholder keeps client construction from throwing before
+    // keys are configured; real API calls are guarded by
+    // `isStripeConfigured()` checks in the controllers.
     stripeClient = new Stripe(
       process.env.STRIPE_SECRET_KEY || "sk_test_not_configured"
     );

@@ -1,8 +1,5 @@
-import { getDB } from "../../config/db.js";
 
-// Orders/payments are written only from the verified Stripe webhook
-// (never from Checkout Session creation), so the dashboards that read
-// `orders` directly from MongoDB show the same records created here.
+import { getDB } from "../../config/db.js";
 
 function ordersCollection() {
   return getDB().collection("orders");
@@ -14,10 +11,6 @@ function paymentsCollection() {
 
 let indexesPromise;
 
-// Stripe may deliver the same event more than once (retries, or
-// `checkout.session.completed` plus the async-payment follow-up).
-// Unique indexes on the Checkout Session id make duplicate order /
-// payment records impossible even under concurrent deliveries.
 export function ensurePaymentIndexes() {
   if (!indexesPromise) {
     indexesPromise = Promise.all([
@@ -29,13 +22,25 @@ export function ensurePaymentIndexes() {
         { stripeCheckoutSessionId: 1 },
         { unique: true, sparse: true }
       ),
-    ]);
+    ]).catch((error) => {
+      indexesPromise = null;
+      throw error;
+    });
   }
+
   return indexesPromise;
 }
 
 export function getOrderByStripeSessionId(sessionId) {
-  return ordersCollection().findOne({ stripeCheckoutSessionId: sessionId });
+  return ordersCollection().findOne({
+    stripeCheckoutSessionId: sessionId,
+  });
+}
+
+export function getPaymentByStripeSessionId(sessionId) {
+  return paymentsCollection().findOne({
+    stripeCheckoutSessionId: sessionId,
+  });
 }
 
 export function createOrderInDB(orderData) {
