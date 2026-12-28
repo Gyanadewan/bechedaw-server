@@ -180,6 +180,8 @@ Deployment configuration includes:
 **Gyana Ratan Dewan**
 
 - GitHub: [Gyanadewan](https://github.com/Gyanadewan)
+- Portfolio: gyana-dewan.vercel.app
+
 
 ## 📄 License
 
