@@ -181,7 +181,7 @@ Deployment configuration includes:
 
 - GitHub: [Gyanadewan](https://github.com/Gyanadewan)
 - Portfolio: gyana-dewan.vercel.app
-
+- LinkedIn: [Gyana Dewan](https://www.linkedin.com/in/gyana-dewan-144827369/?utm_source=chatgpt.com)
 
 ## 📄 License
 
