@@ -36,7 +36,10 @@ export async function createCheckoutSession(req, res) {
       });
     }
 
-    if (product.status !== "active") {
+    // API-created products are stamped "active"; pre-existing
+    // catalogue products use "available". Both mean purchasable
+    // (e.g. "sold" does not).
+    if (product.status !== "active" && product.status !== "available") {
       return res.status(409).json({
         message: "This product is not available for purchase.",
       });
